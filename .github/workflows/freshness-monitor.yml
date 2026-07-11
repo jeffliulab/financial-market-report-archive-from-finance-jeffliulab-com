@@ -1,18 +1,10 @@
 name: Freshness Monitor
 
-# Daily check: if today's report files (en + zh) are missing, open an issue.
-#
-# Why: this archive is populated by `scripts/generate-report.mjs` running on a
-# server (systemd timer). Failures in that pipeline (auth, network, timer not
-# running) are silent — the source script logs but doesn't alert. This workflow
-# is the independent observer: if no file lands by 14:00 UTC (6h after the
-# nominal 08:00 UTC generation window), open an issue so the operator notices.
+# News Agent 1.0 retired on 2026-07-11 UTC. Keep the historical check available
+# for manual diagnostics, but never schedule it for dates after retirement.
 
 on:
-  schedule:
-    # Daily at 14:00 UTC (gives the 08:00 UTC source job 6h of slack)
-    - cron: '0 14 * * *'
-  workflow_dispatch:  # allow manual run
+  workflow_dispatch:
 
 permissions:
   contents: read
